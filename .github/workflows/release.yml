@@ -30,7 +30,7 @@ jobs:
 
       - name: Install Rust toolchain
         run: |
-          rustup update stable
+          rustup toolchain install
           rustup target add ${{ matrix.target }}
 
       - name: Build
