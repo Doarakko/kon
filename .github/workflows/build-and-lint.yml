@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
       - name: Install Rust toolchain
-        run: rustup update stable
+        run: rustup toolchain install
 
       - name: Build
         run: cargo build --release --locked
@@ -22,8 +22,7 @@ jobs:
 
       - name: Install Rust toolchain
         run: |
-          rustup update stable
-          rustup component add rustfmt clippy
+          rustup toolchain install
 
       - name: Format check
         run: cargo fmt --check
